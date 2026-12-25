@@ -32,6 +32,10 @@ public class ModConfiguration implements ConfigData {
     @Comment("Enables preview buttons in screens")
     public boolean enableStructurePreview = true;
 
+    // This only changes what the player sees, so it's not synced from the server.
+    @Comment("Shows translucent blocks in structure previews instead of only the outline")
+    public boolean showBlocksInPreview = true;
+
     @Comment("Bulldozer makes drops")
     public boolean allowBulldozerToCreateDrops = true;
 

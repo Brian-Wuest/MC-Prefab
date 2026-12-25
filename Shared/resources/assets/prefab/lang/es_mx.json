@@ -332,6 +332,7 @@
   "text.autoconfig.Prefab.option.includeSpawnersInMasher": "Incluir reproductores en machacador",
   "text.autoconfig.Prefab.option.newPlayersGetStartingItem": "Las nuevas jugadoras comienzan artículo",
   "text.autoconfig.Prefab.option.playBuildingSound": "reproducir sonido al generar un plano",
+  "text.autoconfig.Prefab.option.showBlocksInPreview": "Mostrar bloques en la vista previa de estructura",
   "text.autoconfig.Prefab.option.starterHouseOptions.addBed": "Agregar cama",
   "text.autoconfig.Prefab.option.starterHouseOptions.addChestContents": "Agregar contenido de cofre",
   "text.autoconfig.Prefab.option.starterHouseOptions.addChests": "Agregar arcas",
