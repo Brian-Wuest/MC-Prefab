@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /**
@@ -26,7 +26,7 @@ public class BlockCompressedObsidian extends Block {
                 BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
                         .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(PrefabBase.MODID, stoneType.name)))
                         .strength(50.0f, 2000.0f)
-                        .sound(SoundType.STONE)
+                        .sound(BlockSoundSets.STONE)
                         .requiresCorrectToolForDrops()
         );
 

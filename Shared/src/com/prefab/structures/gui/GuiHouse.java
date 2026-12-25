@@ -138,7 +138,7 @@ public class GuiHouse extends GuiStructure {
         int imagePanelMiddle = imagePanelWidth / 2;
 
         guiGraphics.guiRenderState.reset();
-        this.extractBackground(guiGraphics,0,0,0);
+        this.extractBackground(guiGraphics);
         guiGraphics.nextStratum();
 
         this.drawComplexControlBox(guiGraphics, x + 2, y + 10, 440, 300);
@@ -158,9 +158,9 @@ public class GuiHouse extends GuiStructure {
                 this.shownImageWidth,
                 this.shownImageHeight);
 
-        this.btnAddChest.visible = this.serverConfiguration.starterHouseOptions.addChests;
-        this.btnAddChestContents.visible = this.allowItemsInChestAndFurnace && this.serverConfiguration.starterHouseOptions.addChestContents;
-        this.btnAddMineShaft.visible = this.serverConfiguration.starterHouseOptions.addMineshaft;
+        this.btnAddChest.setVisible(this.serverConfiguration.starterHouseOptions.addChests);
+        this.btnAddChestContents.setVisible(this.allowItemsInChestAndFurnace && this.serverConfiguration.starterHouseOptions.addChestContents);
+        this.btnAddMineShaft.setVisible(this.serverConfiguration.starterHouseOptions.addMineshaft);
     }
 
     @Override
