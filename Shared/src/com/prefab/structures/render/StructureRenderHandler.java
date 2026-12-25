@@ -71,10 +71,12 @@ public class StructureRenderHandler {
     public static void prepareTranslucentPreview(Matrix4f viewRotation, Vec3 cameraPosition) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
+        ModConfiguration clientConfiguration = AutoConfig.getConfigHolder(ModConfiguration.class).getConfig();
+        int opacity = clientConfiguration.previewOpacity;
         StructureRenderHandler.previewMeshVisible = false;
 
         if (StructureRenderHandler.previewChanged
-                || (StructureRenderHandler.previewMesh != null && !StructureRenderHandler.previewMesh.isValid())) {
+                || (StructureRenderHandler.previewMesh != null && !StructureRenderHandler.previewMesh.isValid(opacity))) {
             if (StructureRenderHandler.previewMesh != null) {
                 StructureRenderHandler.previewMesh.close();
                 StructureRenderHandler.previewMesh = null;
@@ -87,7 +89,7 @@ public class StructureRenderHandler {
                 || player.isCrouching()
                 || StructureRenderHandler.dimension != player.level().dimensionType().logicalHeight()
                 || !PrefabBase.serverConfiguration.enableStructurePreview
-                || !AutoConfig.getConfigHolder(ModConfiguration.class).getConfig().showBlocksInPreview) {
+                || !clientConfiguration.showBlocksInPreview) {
             return;
         }
 
@@ -97,7 +99,8 @@ public class StructureRenderHandler {
                 StructureRenderHandler.previewMesh = new StructurePreviewMesh(
                         minecraft.level,
                         StructureRenderHandler.currentConfiguration.pos,
-                        StructureRenderHandler.currentStructure.getPreviewBlocks(StructureRenderHandler.currentConfiguration, minecraft.level, player));
+                        StructureRenderHandler.currentStructure.getPreviewBlocks(StructureRenderHandler.currentConfiguration, minecraft.level, player),
+                        opacity);
             }
 
             StructureRenderHandler.previewMesh.prepare(viewRotation, cameraPosition);
@@ -106,7 +109,7 @@ public class StructureRenderHandler {
             PrefabBase.logger.error("Error while preparing the blocks of the structure preview.", ex);
 
             // Only show the outline for this structure, otherwise this would fail again for each frame.
-            StructureRenderHandler.previewMesh = StructurePreviewMesh.empty();
+            StructureRenderHandler.previewMesh = StructurePreviewMesh.empty(opacity);
         }
     }
 

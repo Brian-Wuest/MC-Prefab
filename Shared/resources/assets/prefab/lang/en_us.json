@@ -332,6 +332,7 @@
   "text.autoconfig.Prefab.option.includeSpawnersInMasher": "Include Spawners In Masher",
   "text.autoconfig.Prefab.option.newPlayersGetStartingItem": "New Players Get Starting Item",
   "text.autoconfig.Prefab.option.playBuildingSound": "Play Sound When Generating Blueprint",
+  "text.autoconfig.Prefab.option.previewOpacity": "Structure Preview Opacity (%)",
   "text.autoconfig.Prefab.option.showBlocksInPreview": "Show Blocks In Structure Preview",
   "text.autoconfig.Prefab.option.starterHouseOptions.addBed": "Add Bed",
   "text.autoconfig.Prefab.option.starterHouseOptions.addChestContents": "Add Chest Contents",

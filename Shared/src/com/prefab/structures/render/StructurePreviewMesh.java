@@ -58,7 +58,6 @@ import java.util.concurrent.CompletableFuture;
  * matter how large the structure is. Only the order in which the faces are drawn has to be updated when the player moves.
  */
 class StructurePreviewMesh implements AutoCloseable {
-    private static final int ALPHA = 130;
     private static final int VERTICES_PER_QUAD = 4;
     private static final int INDICES_PER_QUAD = 6;
 
@@ -69,6 +68,7 @@ class StructurePreviewMesh implements AutoCloseable {
 
     private final BlockPos origin;
     private final BlockStateModelSet models;
+    private final int opacity;
     private GpuBuffer vertexBuffer;
     private GpuBuffer indexBuffer;
     private MeshData.SortState sortState;
@@ -77,29 +77,36 @@ class StructurePreviewMesh implements AutoCloseable {
     private CompletableFuture<ByteBuffer> pendingSort;
     private PreparedRenderType preparedRenderType;
 
-    StructurePreviewMesh(ClientLevel level, BlockPos origin, Map<BlockPos, BlockState> blocks) {
+    /**
+     * @param opacity The opacity of the blocks in percent.
+     */
+    StructurePreviewMesh(ClientLevel level, BlockPos origin, Map<BlockPos, BlockState> blocks, int opacity) {
         this.origin = origin;
+        this.opacity = opacity;
         this.models = Minecraft.getInstance().getModelManager().getBlockStateModelSet();
         this.build(level, blocks);
     }
 
-    private StructurePreviewMesh() {
+    private StructurePreviewMesh(int opacity) {
         this.origin = BlockPos.ZERO;
+        this.opacity = opacity;
         this.models = Minecraft.getInstance().getModelManager().getBlockStateModelSet();
     }
 
     /**
      * @return A mesh which doesn't show anything.
      */
-    static StructurePreviewMesh empty() {
-        return new StructurePreviewMesh();
+    static StructurePreviewMesh empty(int opacity) {
+        return new StructurePreviewMesh(opacity);
     }
 
     /**
-     * @return False when the block models were re-loaded (I.E. a resource pack was changed) since this mesh was created.
+     * @param opacity The opacity which is currently configured.
+     * @return False when the opacity was changed or the block models were re-loaded (I.E. a resource pack was changed)
+     * since this mesh was created.
      */
-    boolean isValid() {
-        return this.models == Minecraft.getInstance().getModelManager().getBlockStateModelSet();
+    boolean isValid(int opacity) {
+        return this.opacity == opacity && this.models == Minecraft.getInstance().getModelManager().getBlockStateModelSet();
     }
 
     private static RenderType renderType() {
@@ -144,7 +151,7 @@ class StructurePreviewMesh implements AutoCloseable {
                 instance.setLightCoords(vertex, LightCoordsUtil.FULL_BRIGHT);
             }
 
-            instance.setColor(StructurePreviewMesh.translucent(instance.getColor()));
+            instance.setColor(this.translucent(instance.getColor()));
             poseStack.pushPose();
             poseStack.translate(x, y, z);
             buffer.putBakedQuad(poseStack.last(), quad, instance);
@@ -162,7 +169,7 @@ class StructurePreviewMesh implements AutoCloseable {
                 BlockPos section = new BlockPos(relative.getX() - (pos.getX() & 15), relative.getY() - (pos.getY() & 15), relative.getZ() - (pos.getZ() & 15));
 
                 fluidRenderer.tesselate(level, pos, (layer, x, y, z, quad, tintColor, brightness, lightCoords) ->
-                        StructurePreviewMesh.addFluidFace(buffer, section.getX() + x, section.getY() + y, section.getZ() + z, quad, ARGB.scaleRGB(tintColor, brightness)),
+                        this.addFluidFace(buffer, section.getX() + x, section.getY() + y, section.getZ() + z, quad, ARGB.scaleRGB(tintColor, brightness)),
                         state, fluid);
             }
 
@@ -181,14 +188,14 @@ class StructurePreviewMesh implements AutoCloseable {
         }
     }
 
-    private static void addFluidFace(VertexConsumer buffer, float x, float y, float z, BakedQuad quad, int color) {
+    private void addFluidFace(VertexConsumer buffer, float x, float y, float z, BakedQuad quad, int color) {
         // The faces of fluids don't have the material information which is needed to add them like the faces of blocks.
         for (int vertex = 0; vertex < VERTICES_PER_QUAD; vertex++) {
             Vector3fc position = quad.position(vertex);
             long uv = quad.packedUV(vertex);
 
             buffer.addVertex(x + position.x(), y + position.y(), z + position.z(),
-                    StructurePreviewMesh.translucent(color),
+                    this.translucent(color),
                     UVPair.unpackU(uv), UVPair.unpackV(uv),
                     OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_BRIGHT,
                     0.0F, 1.0F, 0.0F);
@@ -217,12 +224,12 @@ class StructurePreviewMesh implements AutoCloseable {
     private void addSimplifiedBlock(PreviewBlockGetter level, BlockPos pos, BlockPos relative, BlockState state, TextureAtlasSprite sprite, VertexConsumer buffer) {
         for (AABB box : state.getShape(level, pos).toAabbs()) {
             for (Direction direction : Direction.values()) {
-                StructurePreviewMesh.addFace(buffer, relative, box, direction, sprite, level.cardinalLighting().byFace(direction));
+                this.addFace(buffer, relative, box, direction, sprite, level.cardinalLighting().byFace(direction));
             }
         }
     }
 
-    private static void addFace(VertexConsumer buffer, BlockPos relative, AABB box, Direction direction, TextureAtlasSprite sprite, float shade) {
+    private void addFace(VertexConsumer buffer, BlockPos relative, AABB box, Direction direction, TextureAtlasSprite sprite, float shade) {
         float x0 = (float) box.minX, y0 = (float) box.minY, z0 = (float) box.minZ;
         float x1 = (float) box.maxX, y1 = (float) box.maxY, z1 = (float) box.maxZ;
 
@@ -236,7 +243,7 @@ class StructurePreviewMesh implements AutoCloseable {
             case EAST -> new float[][]{{x1, y1, z1}, {x1, y0, z1}, {x1, y0, z0}, {x1, y1, z0}};
         };
 
-        int color = StructurePreviewMesh.translucent(ARGB.scaleRGB(-1, shade));
+        int color = this.translucent(ARGB.scaleRGB(-1, shade));
 
         for (float[] corner : corners) {
             float u = direction.getAxis() == Direction.Axis.X ? corner[2] : corner[0];
@@ -250,8 +257,8 @@ class StructurePreviewMesh implements AutoCloseable {
         }
     }
 
-    private static int translucent(int color) {
-        return ARGB.color(ALPHA, ARGB.red(color), ARGB.green(color), ARGB.blue(color));
+    private int translucent(int color) {
+        return ARGB.color(this.opacity * 255 / 100, ARGB.red(color), ARGB.green(color), ARGB.blue(color));
     }
 
     /**
