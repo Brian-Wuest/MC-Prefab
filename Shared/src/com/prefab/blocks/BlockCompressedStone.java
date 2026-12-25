@@ -6,7 +6,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -41,15 +42,15 @@ public class BlockCompressedStone extends Block {
      */
     @SuppressWarnings({"NullableProblems", "SpellCheckingInspection"})
     public enum EnumType implements StringRepresentable {
-        COMPRESSED_STONE(0, "block_compressed_stone", "block_compressed_stone", SoundType.STONE),
-        DOUBLE_COMPRESSED_STONE(1, "block_double_compressed_stone", "block_double_compressed_stone", SoundType.STONE),
-        TRIPLE_COMPRESSED_STONE(2, "block_triple_compressed_stone", "block_triple_compressed_stone", SoundType.STONE),
-        COMPRESSED_GLOWSTONE(3, "block_compressed_glowstone", "block_compressed_glowstone", SoundType.GLASS),
-        DOUBLE_COMPRESSED_GLOWSTONE(4, "block_double_compressed_glowstone", "block_double_compressed_glowstone", SoundType.GLASS),
-        COMPRESSED_DIRT(5, "block_compressed_dirt", "block_compressed_dirt", SoundType.GRAVEL),
-        DOUBLE_COMPRESSED_DIRT(6, "block_double_compressed_dirt", "block_double_compressed_dirt", SoundType.GRAVEL),
-        COMPRESSED_QUARTZCRETE(7, "block_compressed_quartz_crete", "block_compressed_quartz_crete", SoundType.STONE),
-        DOUBLE_COMPRESSED_QUARTZCRETE(8, "block_double_compressed_quartz_crete", "block_double_compressed_quartz_crete", SoundType.STONE);
+        COMPRESSED_STONE(0, "block_compressed_stone", "block_compressed_stone", BlockSoundSets.STONE),
+        DOUBLE_COMPRESSED_STONE(1, "block_double_compressed_stone", "block_double_compressed_stone", BlockSoundSets.STONE),
+        TRIPLE_COMPRESSED_STONE(2, "block_triple_compressed_stone", "block_triple_compressed_stone", BlockSoundSets.STONE),
+        COMPRESSED_GLOWSTONE(3, "block_compressed_glowstone", "block_compressed_glowstone", BlockSoundSets.GLASS),
+        DOUBLE_COMPRESSED_GLOWSTONE(4, "block_double_compressed_glowstone", "block_double_compressed_glowstone", BlockSoundSets.GLASS),
+        COMPRESSED_DIRT(5, "block_compressed_dirt", "block_compressed_dirt", BlockSoundSets.GRAVEL),
+        DOUBLE_COMPRESSED_DIRT(6, "block_double_compressed_dirt", "block_double_compressed_dirt", BlockSoundSets.GRAVEL),
+        COMPRESSED_QUARTZCRETE(7, "block_compressed_quartz_crete", "block_compressed_quartz_crete", BlockSoundSets.STONE),
+        DOUBLE_COMPRESSED_QUARTZCRETE(8, "block_double_compressed_quartz_crete", "block_double_compressed_quartz_crete", BlockSoundSets.STONE);
 
         private final int meta;
         /**
@@ -57,9 +58,9 @@ public class BlockCompressedStone extends Block {
          */
         private final String name;
         private final String unlocalizedName;
-        private final SoundType soundType;
+        private final ResourceKey<BlockSoundSet> soundType;
 
-        EnumType(int meta, String name, String unlocalizedName, SoundType soundType) {
+        EnumType(int meta, String name, String unlocalizedName, ResourceKey<BlockSoundSet> soundType) {
             this.meta = meta;
             this.name = name;
             this.unlocalizedName = unlocalizedName;
@@ -75,7 +76,7 @@ public class BlockCompressedStone extends Block {
             return this.meta;
         }
 
-        public SoundType getSoundType() {
+        public ResourceKey<BlockSoundSet> getSoundType() {
             return this.soundType;
         }
 

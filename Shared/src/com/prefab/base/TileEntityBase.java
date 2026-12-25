@@ -2,7 +2,7 @@ package com.prefab.base;
 
 import com.prefab.PrefabBase;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -75,7 +75,7 @@ public abstract class TileEntityBase<T extends BaseConfig<T>> extends BlockEntit
     }
 
     @Override
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public @NotNull CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return this.saveWithoutMetadata(provider);
     }
 

@@ -112,7 +112,7 @@ public class GuiHouseAdvanced extends GuiStructure {
         int imagePanelMiddle = imagePanelWidth / 2;
 
         guiGraphics.guiRenderState.reset();
-        this.extractBackground(guiGraphics,0,0,0);
+        this.extractBackground(guiGraphics);
 
         this.drawComplexControlBox(guiGraphics, x + 2, y + 10, 440, 300);
 
@@ -131,7 +131,7 @@ public class GuiHouseAdvanced extends GuiStructure {
                 this.shownImageWidth,
                 this.shownImageHeight);
 
-        this.btnAddMineShaft.visible = this.serverConfiguration.starterHouseOptions.addMineshaft;
+        this.btnAddMineShaft.setVisible(this.serverConfiguration.starterHouseOptions.addMineshaft);
     }
 
     @Override
@@ -158,7 +158,7 @@ public class GuiHouseAdvanced extends GuiStructure {
      */
     @Override
     public void buttonClicked(AbstractButton button) {
-        this.specificConfiguration.addMineshaft = this.btnAddMineShaft.visible && this.btnAddMineShaft.isChecked();
+        this.specificConfiguration.addMineshaft = this.btnAddMineShaft.isVisible() && this.btnAddMineShaft.isChecked();
         this.configuration.houseFacing = this.getMinecraft().player.getDirection().getOpposite();
 
         this.performCancelOrBuildOrHouseFacing(button);

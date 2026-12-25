@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -80,7 +79,7 @@ public class BlockGlassSlab extends TransparentBlock implements SimpleWaterlogge
             return blockstate.setValue(SlabBlock.TYPE, SlabType.DOUBLE).setValue(WATERLOGGED, wasWaterlogged);
         } else {
             FluidState ifluidstate = context.getLevel().getFluidState(blockpos);
-            BlockState blockstate1 = this.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM).setValue(WATERLOGGED, ifluidstate.getType() == Fluids.WATER);
+            BlockState blockstate1 = this.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM).setValue(WATERLOGGED, ifluidstate.isSourceOfType(Fluids.WATER));
             Direction direction = context.getClickedFace();
             return direction != Direction.DOWN && (direction == Direction.UP || !(context.getClickLocation().y - (double) blockpos.getY() > 0.5D)) ? blockstate1 : blockstate1.setValue(SlabBlock.TYPE, SlabType.TOP);
         }
@@ -109,7 +108,7 @@ public class BlockGlassSlab extends TransparentBlock implements SimpleWaterlogge
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -118,16 +117,16 @@ public class BlockGlassSlab extends TransparentBlock implements SimpleWaterlogge
     }
 
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity player, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity player, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, FluidState fluid) {
         return blockState.getValue(SlabBlock.TYPE) != SlabType.DOUBLE && this.slabCanContainFluid(blockGetter, blockPos, blockState, fluid);
     }
 
-    private boolean slabCanContainFluid(BlockGetter worldIn, BlockPos pos, BlockState state, Fluid fluidIn) {
-        return !state.getValue(BlockStateProperties.WATERLOGGED) && fluidIn == Fluids.WATER;
+    private boolean slabCanContainFluid(BlockGetter worldIn, BlockPos pos, BlockState state, FluidState fluidIn) {
+        return !state.getValue(BlockStateProperties.WATERLOGGED) && fluidIn.isSourceOfType(Fluids.WATER);
     }
 
     private boolean slabReceiveFluid(LevelAccessor worldIn, BlockPos pos, BlockState state, FluidState fluidStateIn) {
-        if (!state.getValue(BlockStateProperties.WATERLOGGED) && fluidStateIn.getType() == Fluids.WATER) {
+        if (!state.getValue(BlockStateProperties.WATERLOGGED) && fluidStateIn.isSourceOfType(Fluids.WATER)) {
             if (!worldIn.isClientSide()) {
                 worldIn.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, Boolean.TRUE), 3);
                 worldIn.scheduleTick(pos, fluidStateIn.getType(), fluidStateIn.getType().getTickDelay(worldIn));
