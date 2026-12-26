@@ -71,7 +71,7 @@ public class GuiInstantBridge extends GuiStructure {
                 90, 20, 25, bridgeLengthMaxvalue, this.specificConfiguration.bridgeLength);
         this.chckIncludeRoof = this.createAndAddCheckBox(grayBoxX + 15, grayBoxY + 112, GuiLangKeys.INCLUDE_ROOF, this.specificConfiguration.includeRoof, this::buttonClicked);
         this.sldrInteriorHeight = this.createAndAddSlider(grayBoxX + 15, grayBoxY + 140, 90, 20, 3, 8, this.specificConfiguration.interiorHeight);
-        this.sldrInteriorHeight.visible = this.chckIncludeRoof.isChecked();
+        this.sldrInteriorHeight.setVisible(this.chckIncludeRoof.isChecked());
 
         // Create the standard buttons.
         this.btnVisualize = this.createAndAddCustomButton(grayBoxX + 25, grayBoxY + 177, 90, 20, GuiLangKeys.GUI_BUTTON_PREVIEW);
@@ -155,7 +155,7 @@ public class GuiInstantBridge extends GuiStructure {
         this.performCancelOrBuildOrHouseFacing(button);
 
         if (button == this.chckIncludeRoof) {
-            this.sldrInteriorHeight.visible = this.specificConfiguration.includeRoof;
+            this.sldrInteriorHeight.setVisible(this.specificConfiguration.includeRoof);
         }
         if (button == this.btnMaterialType) {
             this.specificConfiguration.bridgeMaterial = EnumStructureMaterial.getMaterialByNumber(this.specificConfiguration.bridgeMaterial.getNumber() + 1);

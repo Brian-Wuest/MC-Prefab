@@ -1,19 +1,24 @@
 package com.prefab.structures.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.text2speech.Narrator;
 import com.prefab.ClientModRegistryBase;
 import com.prefab.PrefabBase;
 import com.prefab.blocks.BlockStructureScanner;
+import com.prefab.config.ModConfiguration;
 import com.prefab.config.StructureScannerConfig;
 import com.prefab.gui.GuiLangKeys;
 import com.prefab.structures.base.BuildClear;
 import com.prefab.structures.base.BuildShape;
 import com.prefab.structures.base.Structure;
 import com.prefab.structures.config.StructureConfiguration;
+import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Hud;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gizmos.Gizmos;
@@ -35,6 +40,9 @@ public class StructureRenderHandler {
     private static int dimension;
     private static Minecraft mcInstance;
     private static final int YELLOW = ARGB.color(255, 255, 255, 0);
+    private static StructurePreviewMesh previewMesh;
+    private static boolean previewChanged = false;
+    private static boolean previewMeshVisible = false;
 
     /**
      * Resets the structure to show in the world.
@@ -46,10 +54,81 @@ public class StructureRenderHandler {
         StructureRenderHandler.currentStructure = structure;
         StructureRenderHandler.currentConfiguration = configuration;
         StructureRenderHandler.showedMessage = false;
+        StructureRenderHandler.previewChanged = true;
         StructureRenderHandler.mcInstance = Minecraft.getInstance();
 
         if (StructureRenderHandler.mcInstance.level != null) {
             StructureRenderHandler.dimension = StructureRenderHandler.mcInstance.level.dimensionType().logicalHeight();
+        }
+    }
+
+    /**
+     * Creates the translucent blocks of the preview again for the next frame.
+     */
+    public static void invalidateTranslucentPreview() {
+        StructureRenderHandler.previewChanged = true;
+    }
+
+    /**
+     * Prepares the translucent blocks of the preview. This must be called each frame before the main render pass is started.
+     *
+     * @param viewRotation   The rotation of the camera.
+     * @param cameraPosition The position of the camera.
+     */
+    public static void prepareTranslucentPreview(Matrix4f viewRotation, Vec3 cameraPosition) {
+        Minecraft minecraft = Minecraft.getInstance();
+        LocalPlayer player = minecraft.player;
+        ModConfiguration clientConfiguration = AutoConfig.getConfigHolder(ModConfiguration.class).getConfig();
+        int opacity = clientConfiguration.previewOpacity;
+        StructureRenderHandler.previewMeshVisible = false;
+
+        if (StructureRenderHandler.previewChanged
+                || (StructureRenderHandler.previewMesh != null && !StructureRenderHandler.previewMesh.isValid(opacity))) {
+            if (StructureRenderHandler.previewMesh != null) {
+                StructureRenderHandler.previewMesh.close();
+                StructureRenderHandler.previewMesh = null;
+            }
+        }
+
+        if (StructureRenderHandler.currentStructure == null
+                || StructureRenderHandler.currentConfiguration == null
+                || player == null
+                || player.isCrouching()
+                || StructureRenderHandler.dimension != player.level().dimensionType().logicalHeight()
+                || !PrefabBase.serverConfiguration.enableStructurePreview
+                || !clientConfiguration.showBlocksInPreview) {
+            return;
+        }
+
+        try {
+            if (StructureRenderHandler.previewMesh == null) {
+                StructureRenderHandler.previewChanged = false;
+                StructureRenderHandler.previewMesh = new StructurePreviewMesh(
+                        minecraft.level,
+                        StructureRenderHandler.currentConfiguration.pos,
+                        StructureRenderHandler.currentStructure.getPreviewBlocks(StructureRenderHandler.currentConfiguration, minecraft.level, player),
+                        opacity);
+            }
+
+            StructureRenderHandler.previewMesh.prepare(viewRotation, cameraPosition);
+            StructureRenderHandler.previewMeshVisible = true;
+        } catch (Exception ex) {
+            PrefabBase.logger.error("Error while preparing the blocks of the structure preview.", ex);
+
+            // Only show the outline for this structure, otherwise this would fail again for each frame.
+            StructureRenderHandler.previewMesh = StructurePreviewMesh.empty(opacity);
+        }
+    }
+
+    /**
+     * Draws the translucent blocks of the preview.
+     *
+     * @param renderPass The current render pass.
+     * @param stage      The current stage when the game uses improved transparency, otherwise null.
+     */
+    public static void drawTranslucentPreview(RenderPass renderPass, OitStage stage) {
+        if (StructureRenderHandler.previewMeshVisible && StructureRenderHandler.previewMesh != null) {
+            StructureRenderHandler.previewMesh.draw(renderPass, stage);
         }
     }
 

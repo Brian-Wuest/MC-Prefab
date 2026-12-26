@@ -10,7 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -39,7 +39,7 @@ public class BlockDarkLamp extends Block {
                 .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(PrefabBase.MODID, "block_dark_lamp")))
                 .lightLevel(BlockDarkLamp.litBlockEmission(8))
                 .strength(0.3F)
-                .sound(SoundType.GLASS)
+                .sound(BlockSoundSets.GLASS)
                 .noOcclusion()
                 .isValidSpawn(BlockDarkLamp::always));
 

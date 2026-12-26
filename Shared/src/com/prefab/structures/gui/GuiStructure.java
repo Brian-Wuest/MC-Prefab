@@ -67,12 +67,16 @@ public abstract class GuiStructure extends GuiBase {
 
     public void checkVisualizationSetting() {
         if (!PrefabBase.serverConfiguration.enableStructurePreview) {
-            this.btnVisualize.visible = false;
+            this.btnVisualize.setVisible(false);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
+        float f = guiGraphics.partialTicks();
+
         Tuple<Integer, Integer> adjustedXYValue = this.getAdjustedXYValue();
 
         this.preButtonRender(guiGraphics, adjustedXYValue.getFirst(), adjustedXYValue.getSecond(), x, y, f);

@@ -104,8 +104,8 @@ public class GuiTextBox extends AbstractWidget implements Renderable, GuiEventLi
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        this.renderTextBox(guiGraphics, i, j, f);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+        this.renderTextBox(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
     }
 
     public String getValue() {
@@ -407,7 +407,7 @@ public class GuiTextBox extends AbstractWidget implements Renderable, GuiEventLi
             boolean bl = l >= 0 && l <= string.length();
             boolean bl2 = this.isFocused() && (Util.getMillis() - this.focusedTime) / 300L % 2L == 0L && bl;
             int m = this.textX;
-            int n = Mth.clamp(this.highlightPos - this.displayPos, 0, string.length());
+            int n = Math.clamp(this.highlightPos - this.displayPos, 0, string.length());
             if (!string.isEmpty()) {
                 String string2 = bl ? string.substring(0, l) : string;
                 FormattedCharSequence formattedCharSequence = (FormattedCharSequence) this.formatter.apply(string2, this.displayPos);
@@ -493,7 +493,7 @@ public class GuiTextBox extends AbstractWidget implements Renderable, GuiEventLi
     }
 
     public void setCursorPosition(int i) {
-        this.cursorPos = Mth.clamp(i, 0, this.value.length());
+        this.cursorPos = Math.clamp(i, 0, this.value.length());
         this.scrollTo(this.cursorPos);
     }
 
@@ -548,7 +548,7 @@ public class GuiTextBox extends AbstractWidget implements Renderable, GuiEventLi
     }
 
     public void setHighlightPos(int position) {
-        this.highlightPos = Mth.clamp(position, 0, this.value.length());
+        this.highlightPos = Math.clamp(position, 0, this.value.length());
         this.scrollTo(this.highlightPos);
     }
 
@@ -568,7 +568,7 @@ public class GuiTextBox extends AbstractWidget implements Renderable, GuiEventLi
                 this.displayPos -= this.displayPos - position;
             }
 
-            this.displayPos = Mth.clamp(this.displayPos, 0, this.value.length());
+            this.displayPos = Math.clamp(this.displayPos, 0, this.value.length());
         }
     }
 

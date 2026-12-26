@@ -9,7 +9,7 @@ import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -38,7 +38,7 @@ public class BlockBoundary extends Block {
      * Initializes a new instance of the BlockBoundary class.
      */
     public BlockBoundary(BlockBehaviour.Properties properties) {
-        super(properties.sound(SoundType.STONE)
+        super(properties.sound(BlockSoundSets.STONE)
                         .strength(0.6F));
 
         this.registerDefaultState(this.getStateDefinition().any().setValue(Powered, false));

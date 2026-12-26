@@ -5,8 +5,8 @@ import com.prefab.gui.controls.ExtendedButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderBuffers;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
@@ -30,7 +30,7 @@ public class GuiUtils {
                                                 int y, int width, int height, int regionWidth, int regionHeight,
                                                 int textureWidth, int textureHeight) {
         //GuiUtils.bindTexture(resourceLocation);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, resourceLocation,
+        guiGraphics.blit(GuiPipeline.TEXTURED, resourceLocation,
                 x, y, 0, 0, width, height, textureWidth, textureHeight,
                 regionWidth, regionHeight);
     }
@@ -42,7 +42,7 @@ public class GuiUtils {
      */
     public static void bindTexture(Identifier resourceLocation) {
         TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-        AbstractTexture abstractTexture = textureManager.getTexture(resourceLocation);
+        TextureHandle abstractTexture = textureManager.getTexture(resourceLocation);
         //abstractTexture.setUseMipmaps(false);
         //RenderSystem.setShaderTexture(0, abstractTexture.getTextureView());
     }
@@ -61,7 +61,7 @@ public class GuiUtils {
      */
     public static void drawTexture(Identifier resourceLocation, GuiGraphicsExtractor guiGraphics, int x, int y,
                                    int z, int width, int height, int textureWidth, int textureHeight) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, resourceLocation,
+        guiGraphics.blit(GuiPipeline.TEXTURED, resourceLocation,
                 x, y, 0, 0, width, height, textureWidth, textureHeight,
                 textureWidth, textureHeight);
     }

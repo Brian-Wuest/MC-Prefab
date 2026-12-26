@@ -46,7 +46,7 @@ public class BuildingMethods {
      */
     public static ArrayList<ItemStack> ConsolidateDrops(ServerLevel world, BlockPos pos, BlockState state, ArrayList<ItemStack> originalStacks,
                                                         ArrayList<Item> itemsToNotAdd) {
-        for (ItemStack stack : Block.getDrops(state, world, pos, null)) {
+        for (ItemStack stack : Block.getDrops(state, world, pos, null, null, ItemStack.EMPTY)) {
             if (itemsToNotAdd != null) {
                 if (itemsToNotAdd.contains(stack.getItem())) {
                     continue;
@@ -104,7 +104,7 @@ public class BuildingMethods {
             for (int j = 0; j < length; j++) {
                 BlockState currentBlockPosState = world.getBlockState(wallPos);
 
-                for (ItemStack stack : Block.getDrops(currentBlockPosState, world, wallPos, null)) {
+                for (ItemStack stack : Block.getDrops(currentBlockPosState, world, wallPos, null, null, ItemStack.EMPTY)) {
                     if (itemsToNotAdd != null && itemsToNotAdd.contains(stack.getItem())) {
                         continue;
                     }
