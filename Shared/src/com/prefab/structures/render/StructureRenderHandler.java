@@ -63,6 +63,13 @@ public class StructureRenderHandler {
     }
 
     /**
+     * Creates the translucent blocks of the preview again for the next frame.
+     */
+    public static void invalidateTranslucentPreview() {
+        StructureRenderHandler.previewChanged = true;
+    }
+
+    /**
      * Prepares the translucent blocks of the preview. This must be called each frame before the main render pass is started.
      *
      * @param viewRotation   The rotation of the camera.

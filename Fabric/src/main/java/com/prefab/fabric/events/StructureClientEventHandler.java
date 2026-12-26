@@ -2,6 +2,7 @@ package com.prefab.fabric.events;
 
 import com.prefab.structures.render.StructureRenderHandler;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -28,8 +29,15 @@ public final class StructureClientEventHandler {
             StructureRenderHandler.prepareTranslucentPreview(camera.viewRotationMatrix, camera.pos);
         });
 
-        LevelRenderEvents.BEFORE_TRANSLUCENT_TERRAIN.register(context ->
-                StructureRenderHandler.drawTranslucentPreview(context.renderPass(), context.oitStage()));
+        // This is only for improved transparency, see TranslucentPreviewMixin for the other case.
+        LevelRenderEvents.BEFORE_TRANSLUCENT_TERRAIN.register(context -> {
+            if (context.oitStage() != null) {
+                StructureRenderHandler.drawTranslucentPreview(context.renderPass(), context.oitStage());
+            }
+        });
+
+        // Shader packs can change the format of the vertices, so the preview has to be created again.
+        InvalidateRenderStateCallback.EVENT.register(StructureRenderHandler::invalidateTranslucentPreview);
     }
 
     public static void registerPlayerUseItemEvent() {

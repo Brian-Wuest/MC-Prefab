@@ -128,15 +128,36 @@ class StructurePreviewMesh implements AutoCloseable {
                 }
 
                 int vertexCount = mesh.drawState().vertexCount();
-                CompactVectorArray centers = new CompactVectorArray(vertexCount / VERTICES_PER_QUAD);
-                MeshData.decodeQuadCentroids(mesh.vertexBuffer(), vertexCount, renderType.format(), centers, 0);
 
-                this.sortState = new MeshData.SortState(centers, mesh.drawState().indexType());
+                this.sortState = new MeshData.SortState(
+                        StructurePreviewMesh.getFaceCenters(mesh.vertexBuffer(), vertexCount, renderType.format().getElement("Position").offset()),
+                        mesh.drawState().indexType());
                 this.indexCount = mesh.drawState().indexCount();
                 this.vertexBuffer = RenderSystem.getDevice().createBuffer(
                         () -> "Prefab structure preview vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
             }
         }
+    }
+
+    /**
+     * This does the same as {@link MeshData#decodeQuadCentroids}, but it also works when another mod adds more data to each
+     * vertex. Iris does this when a shader pack is active.
+     */
+    private static CompactVectorArray getFaceCenters(ByteBuffer vertices, int vertexCount, int positionOffset) {
+        CompactVectorArray centers = new CompactVectorArray(vertexCount / VERTICES_PER_QUAD);
+        int vertexSize = vertices.remaining() / vertexCount;
+
+        for (int face = 0; face < centers.size(); face++) {
+            int first = vertices.position() + face * VERTICES_PER_QUAD * vertexSize + positionOffset;
+            int opposite = first + vertexSize * 2;
+
+            centers.set(face,
+                    (vertices.getFloat(first) + vertices.getFloat(opposite)) / 2.0F,
+                    (vertices.getFloat(first + 4) + vertices.getFloat(opposite + 4)) / 2.0F,
+                    (vertices.getFloat(first + 8) + vertices.getFloat(opposite + 8)) / 2.0F);
+        }
+
+        return centers;
     }
 
     private void addBlocks(PreviewBlockGetter level, Map<BlockPos, BlockState> blocks, VertexConsumer buffer) {
