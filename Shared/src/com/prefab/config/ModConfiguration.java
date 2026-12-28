@@ -32,6 +32,15 @@ public class ModConfiguration implements ConfigData {
     @Comment("Enables preview buttons in screens")
     public boolean enableStructurePreview = true;
 
+    // This only changes what the player sees, so it's not synced from the server.
+    @Comment("Shows translucent blocks in structure previews instead of only the outline")
+    public boolean showBlocksInPreview = true;
+
+    // This only changes what the player sees, so it's not synced from the server.
+    @Comment("Opacity (in percent, 10 to 100) of the blocks in structure previews")
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 100)
+    public int previewOpacity = 51;
+
     @Comment("Bulldozer makes drops")
     public boolean allowBulldozerToCreateDrops = true;
 
@@ -69,6 +78,7 @@ public class ModConfiguration implements ConfigData {
     @Override
     public void validatePostLoad() {
         this.initialize();
+        this.previewOpacity = Math.clamp(this.previewOpacity, 10, 100);
     }
 
     protected void initialize() {

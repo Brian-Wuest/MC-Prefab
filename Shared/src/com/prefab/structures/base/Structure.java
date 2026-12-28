@@ -52,6 +52,8 @@ import org.slf4j.Logger;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Each structure represents a building which is pre-defined in a JSON file.
@@ -603,13 +605,80 @@ public class Structure {
      * @param player        The player requesting this build.
      * @return Returns true if the water block was replaced by cobblestone, otherwise false.
      */
+    /**
+     * Gets the blocks which would be placed when this structure is built, without placing them.
+     *
+     * @param configuration The configuration the user updated.
+     * @param world         The current world.
+     * @param player        The player looking at the preview.
+     * @return The blocks of this structure and their positions in the world.
+     */
+    public Map<BlockPos, BlockState> getPreviewBlocks(StructureConfiguration configuration, Level world, Player player) {
+        Map<BlockPos, BlockState> previewBlocks = new LinkedHashMap<>();
+        BlockPos originalPos = configuration.pos;
+        Direction structureDirection = this.getClearSpace().getShape().getDirection();
+
+        for (BuildBlock block : this.getBlocks()) {
+            Block foundBlock = BuiltInRegistries.BLOCK.getValue(block.getIdentifier());
+            BlockState blockState = foundBlock.defaultBlockState();
+            BlockPos blockPos = block.getStartingPosition().getRelativePosition(originalPos, structureDirection, configuration.houseFacing);
+            BuildBlock subBlock = block.getSubBlock();
+
+            if (this.shouldReplaceWaterWithCobbleStone(block, world, blockPos, foundBlock, blockState)) {
+                previewBlocks.put(blockPos, Blocks.COBBLESTONE.defaultBlockState());
+                continue;
+            }
+
+            // Blocks with custom processing are either not placed at all or have their state set by the structure.
+            block.setBlockState(null);
+
+            if (this.CustomBlockProcessingHandled(configuration, block, world, originalPos, foundBlock, blockState, player)) {
+                if (block.getBlockState() == null) {
+                    continue;
+                }
+            } else {
+                if (!this.processedGlassBlock(configuration, block, world, originalPos, foundBlock)) {
+                    BuildBlock.SetBlockState(configuration, world, originalPos, block, foundBlock, blockState, this);
+                }
+
+                if (subBlock != null) {
+                    Block foundSubBlock = BuiltInRegistries.BLOCK.getValue(subBlock.getIdentifier());
+                    BuildBlock.SetBlockState(configuration, world, originalPos, subBlock, foundSubBlock, foundSubBlock.defaultBlockState(), this);
+                }
+            }
+
+            previewBlocks.put(blockPos, block.getBlockState());
+
+            if (subBlock != null && subBlock.getBlockState() != null) {
+                previewBlocks.put(subBlock.getStartingPosition().getRelativePosition(originalPos, structureDirection, configuration.houseFacing), subBlock.getBlockState());
+            }
+        }
+
+        return previewBlocks;
+    }
+
     protected Boolean WaterReplacedWithCobbleStone(StructureConfiguration configuration, BuildBlock block, Level world, BlockPos originalPos,
                                                    Block foundBlock, BlockState blockState, Player player) {
+        BlockPos setBlockPos = block.getStartingPosition().getRelativePosition(originalPos,
+                this.getClearSpace().getShape().getDirection(), configuration.houseFacing);
+
+        if (this.shouldReplaceWaterWithCobbleStone(block, world, setBlockPos, foundBlock, blockState)) {
+            Identifier cobbleIdentifier = BuiltInRegistries.BLOCK.getKey(Blocks.COBBLESTONE);
+            block.setBlockDomain(cobbleIdentifier.getNamespace());
+            block.setBlockName(cobbleIdentifier.getPath());
+            block.setBlockState(Blocks.COBBLESTONE.defaultBlockState());
+
+            world.setBlock(setBlockPos, block.getBlockState(), BlockFlags.DEFAULT);
+            return true;
+        }
+
+        return false;
+    }
+
+    private boolean shouldReplaceWaterWithCobbleStone(BuildBlock block, Level world, BlockPos setBlockPos, Block foundBlock, BlockState blockState) {
         // Replace water blocks and waterlogged blocks with cobblestone when this is not an ultra warm world type.
         // Also check a configuration value to determine if water blocks are allowed in other non-overworld dimensions such as The End.
         boolean isOverworld = Level.OVERWORLD.identifier().toString().equals(world.dimension().identifier().toString());
-        BlockPos setBlockPos = block.getStartingPosition().getRelativePosition(originalPos,
-                this.getClearSpace().getShape().getDirection(), configuration.houseFacing);
 
         if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, setBlockPos)
                 || (!isOverworld && PrefabBase.serverConfiguration.allowWaterInNonOverworldDimensions)) {
@@ -628,15 +697,7 @@ public class Structure {
                 }
             }
 
-            if (foundWaterLikeBlock) {
-                Identifier cobbleIdentifier = BuiltInRegistries.BLOCK.getKey(Blocks.COBBLESTONE);
-                block.setBlockDomain(cobbleIdentifier.getNamespace());
-                block.setBlockName(cobbleIdentifier.getPath());
-                block.setBlockState(Blocks.COBBLESTONE.defaultBlockState());
-
-                world.setBlock(setBlockPos, block.getBlockState(), BlockFlags.DEFAULT);
-                return true;
-            }
+            return foundWaterLikeBlock;
         }
 
         return false;

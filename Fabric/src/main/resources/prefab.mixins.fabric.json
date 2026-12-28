@@ -5,6 +5,9 @@
   "mixins": [
     "AnvilScreenHandlerMixin"
   ],
+  "client": [
+    "TranslucentPreviewMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
