@@ -12,6 +12,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -23,7 +24,7 @@ public class BlockCustomWall extends WallBlock implements IGrassSpreadable {
                 .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(PrefabBase.MODID, variant.getUnlocalizedName())))
                 .strength(modelBlock.defaultDestroyTime(),
                         modelBlock.getExplosionResistance() * 5.0F / 3.0F)
-                .sound(modelBlock.defaultBlockState().getSoundType()));
+                .sound(modelBlock.defaultBlockState().getSounds().orElse(BlockSoundSets.STONE)));
 
         this.BlockVariant = variant;
     }

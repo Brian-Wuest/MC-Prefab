@@ -29,6 +29,14 @@ import java.util.*;
  */
 @SuppressWarnings({"SpellCheckingInspection", "UnusedAssignment", "unchecked", "unused", "WeakerAccess"})
 public class BuildBlock {
+    /**
+     * Vanilla blocks which were renamed after some of the structure files were created.
+     * The key is the name in the structure file, the value is the current name.
+     */
+    private static final Map<String, String> RENAMED_VANILLA_BLOCKS = Map.of(
+            "grass", "short_grass",
+            "chain", "iron_chain");
+
     public BlockPos blockPos;
     public Vec3 centerOfBlock;
 
@@ -469,7 +477,13 @@ public class BuildBlock {
     }
 
     public Identifier getIdentifier() {
-        return Identifier.tryBuild(this.blockDomain, this.blockName);
+        String currentName = this.blockName;
+
+        if (Identifier.DEFAULT_NAMESPACE.equals(this.blockDomain)) {
+            currentName = RENAMED_VANILLA_BLOCKS.getOrDefault(currentName, currentName);
+        }
+
+        return Identifier.tryBuild(this.blockDomain, currentName);
     }
 
     public PositionOffset getStartingPosition() {

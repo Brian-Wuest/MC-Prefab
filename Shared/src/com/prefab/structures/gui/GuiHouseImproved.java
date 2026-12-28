@@ -145,9 +145,9 @@ public class GuiHouseImproved extends GuiStructure {
                 this.shownImageWidth,
                 this.shownImageHeight);
 
-        this.btnAddChest.visible = this.serverConfiguration.starterHouseOptions.addChests;
-        this.btnAddChestContents.visible = this.allowItemsInChestAndFurnace && this.serverConfiguration.starterHouseOptions.addChestContents;
-        this.btnAddMineShaft.visible = this.serverConfiguration.starterHouseOptions.addMineshaft;
+        this.btnAddChest.setVisible(this.serverConfiguration.starterHouseOptions.addChests);
+        this.btnAddChestContents.setVisible(this.allowItemsInChestAndFurnace && this.serverConfiguration.starterHouseOptions.addChestContents);
+        this.btnAddMineShaft.setVisible(this.serverConfiguration.starterHouseOptions.addMineshaft);
     }
 
     @Override
@@ -174,9 +174,9 @@ public class GuiHouseImproved extends GuiStructure {
      */
     @Override
     public void buttonClicked(AbstractButton button) {
-        this.specificConfiguration.addChests = this.btnAddChest.visible && this.btnAddChest.isChecked();
-        this.specificConfiguration.addChestContents = this.allowItemsInChestAndFurnace && (this.btnAddChestContents.visible && this.btnAddChestContents.isChecked());
-        this.specificConfiguration.addMineshaft = this.btnAddMineShaft.visible && this.btnAddMineShaft.isChecked();
+        this.specificConfiguration.addChests = this.btnAddChest.isVisible() && this.btnAddChest.isChecked();
+        this.specificConfiguration.addChestContents = this.allowItemsInChestAndFurnace && (this.btnAddChestContents.isVisible() && this.btnAddChestContents.isChecked());
+        this.specificConfiguration.addMineshaft = this.btnAddMineShaft.isVisible() && this.btnAddMineShaft.isChecked();
         this.configuration.houseFacing = this.getMinecraft().player.getDirection().getOpposite();
 
         this.performCancelOrBuildOrHouseFacing(button);

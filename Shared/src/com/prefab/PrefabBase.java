@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
@@ -47,7 +47,7 @@ public class PrefabBase {
 	 */
 	public static final Supplier<BlockBehaviour.Properties> SeeThroughImmovable = ()->BlockBehaviour.Properties.of()
 			.noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING)
-			.pushReaction(PushReaction.IGNORE_ENTITY).sound(SoundType.STONE);
+			.pushReaction(PushReaction.IGNORE_ENTITY).sound(BlockSoundSets.STONE);
 
 	public static INetworkWrapper networkWrapper;
 

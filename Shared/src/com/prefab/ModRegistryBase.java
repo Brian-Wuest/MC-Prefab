@@ -23,6 +23,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -330,29 +331,29 @@ public class ModRegistryBase {
                         .mapColor(MapColor.COLOR_RED).noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING));
         ModRegistryBase.BundleOfTimber = new BlockRotatableHorizontalShaped(BlockShaped.BlockShape.BundleOfTimber,
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_bundle_of_timber")
-                        .mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING));
+                        .mapColor(MapColor.COLOR_BROWN).sound(BlockSoundSets.WOOD).noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING));
         ModRegistryBase.HeapOfTimber = new BlockRotatableHorizontalShaped(BlockShaped.BlockShape.HeapOfTimber,
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_heap_of_timber")
-                        .mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING));
+                        .mapColor(MapColor.COLOR_BROWN).sound(BlockSoundSets.WOOD).noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING));
         ModRegistryBase.TonOfTimber = new BlockRotatableHorizontalShaped(BlockShaped.BlockShape.TonOfTimber,
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_ton_of_timber")
-                        .mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING));
+                        .mapColor(MapColor.COLOR_BROWN).sound(BlockSoundSets.WOOD).noOcclusion().isViewBlocking(NEVER_VIEW_BLOCKING));
 
         ModRegistryBase.EmptyCrate = new BlockRotatable(
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_wooden_crate")
-                        .sound(SoundType.WOOD));
+                        .sound(BlockSoundSets.WOOD));
         ModRegistryBase.CartonOfEggs = new BlockRotatable(
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_carton_of_eggs")
-                        .sound(SoundType.WOOD));
+                        .sound(BlockSoundSets.WOOD));
         ModRegistryBase.CrateOfPotatoes = new BlockRotatable(
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_crate_of_potatoes")
-                        .sound(SoundType.WOOD));
+                        .sound(BlockSoundSets.WOOD));
         ModRegistryBase.CrateOfCarrots = new BlockRotatable(
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_crate_of_carrots")
-                        .sound(SoundType.WOOD));
+                        .sound(BlockSoundSets.WOOD));
         ModRegistryBase.CrateOfBeets = new BlockRotatable(
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.OAK_WOOD), "item_crate_of_beets")
-                        .sound(SoundType.WOOD));
+                        .sound(BlockSoundSets.WOOD));
 
         ModRegistryBase.QuartzCrete = new Block(
                 this.setBlockId(Block.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK), "block_quartz_crete")

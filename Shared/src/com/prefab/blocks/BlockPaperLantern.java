@@ -3,7 +3,7 @@ package com.prefab.blocks;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.core.BlockPos;
 
 /**
@@ -21,7 +21,7 @@ public class BlockPaperLantern extends Block {
 	 */
 	public BlockPaperLantern(Block.Properties properties) {
 		super(properties
-				.sound(SoundType.SNOW)
+				.sound(BlockSoundSets.SNOW)
 				.strength(0.6f)
 				.lightLevel(value -> 14)
 				.noOcclusion());

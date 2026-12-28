@@ -40,14 +40,14 @@ public class ExtendedButton extends Button {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
         Component buttonText = this.getMessage();
         Font font = Minecraft.getInstance().font;
         int strWidth = font.width(buttonText);
         int ellipsisWidth = font.width("...");
 
         if (strWidth > width - 6 && strWidth > ellipsisWidth) {
-            buttonText = Utils.createTextComponent(font.substrByWidth(buttonText, width - 6 - ellipsisWidth).getString() + "...");
+            buttonText = Utils.createTextComponent(font.substrByWidth(buttonText, width - 6 - ellipsisWidth).getString(Integer.MAX_VALUE) + "...");
         }
 
         int xPosition = ((this.getX() + this.width / 2));

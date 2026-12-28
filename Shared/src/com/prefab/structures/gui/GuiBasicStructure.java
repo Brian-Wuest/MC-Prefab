@@ -132,17 +132,17 @@ public class GuiBasicStructure extends GuiStructure {
 
             if (this.availableOptions.size() > 1) {
                 this.btnStructureOptions = this.createAndAddButton(x, y, 100, 20, this.specificConfiguration.chosenOption.getTranslationString(), GuiLangKeys.translateString(GuiLangKeys.BUILDING_OPTIONS));
-                this.btnStructureOptions.visible = true;
+                this.btnStructureOptions.setVisible(true);
                 y += 45;
             } else if (this.btnStructureOptions != null) {
-                this.btnStructureOptions.visible = false;
+                this.btnStructureOptions.setVisible(false);
             }
 
             this.btnBedColor = this.createAndAddDyeButton(x, y, 90, 20, this.specificConfiguration.bedColor, GuiLangKeys.translateString(GuiLangKeys.GUI_STRUCTURE_BED_COLOR));
-            this.btnBedColor.visible = false;
+            this.btnBedColor.setVisible(false);
 
             this.btnGlassColor = this.createAndAddFullDyeButton(x, y, 90, 20, this.specificConfiguration.glassColor, GuiLangKeys.translateString(GuiLangKeys.GUI_STRUCTURE_GLASS));
-            this.btnGlassColor.visible = false;
+            this.btnGlassColor.setVisible(false);
 
             // Create the standard buttons.
             this.btnVisualize = this.createAndAddCustomButton(grayBoxX + 24, grayBoxY + 177, 90, 20, GuiLangKeys.GUI_BUTTON_PREVIEW);
@@ -180,11 +180,11 @@ public class GuiBasicStructure extends GuiStructure {
         }
 
         if (this.btnBedColor != null) {
-            this.btnBedColor.visible = false;
+            this.btnBedColor.setVisible(false);
         }
 
         if (this.btnGlassColor != null) {
-            this.btnGlassColor.visible = false;
+            this.btnGlassColor.setVisible(false);
         }
 
         int yValue = y + 45;
@@ -194,14 +194,14 @@ public class GuiBasicStructure extends GuiStructure {
         }
 
         if (this.specificConfiguration.chosenOption.getHasBedColor()) {
-            this.btnBedColor.visible = true;
+            this.btnBedColor.setVisible(true);
             this.btnBedColor.setY(yValue);
 
             yValue = yValue + 45;
         }
 
         if (this.specificConfiguration.chosenOption.getHasGlassColor()) {
-            this.btnGlassColor.visible = true;
+            this.btnGlassColor.setVisible(true);
             this.btnGlassColor.setY(yValue);
         }
     }

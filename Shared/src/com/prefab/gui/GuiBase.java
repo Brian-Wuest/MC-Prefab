@@ -82,7 +82,11 @@ public abstract class GuiBase extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int x, int y, float f) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
+        float f = guiGraphics.partialTicks();
+
         Tuple<Integer, Integer> adjustedXYValue = this.getAdjustedXYValue();
 
         this.preButtonRender(guiGraphics, adjustedXYValue.getFirst(), adjustedXYValue.getSecond(), x, y, f);
@@ -244,7 +248,7 @@ public abstract class GuiBase extends Screen {
 
     protected void drawStandardControlBoxAndImage(GuiGraphicsExtractor guiGraphics, Identifier imageLocation, int x, int y, int mouseX, int mouseY, float partialTicks) {
         guiGraphics.guiRenderState.reset();
-        this.extractBackground(guiGraphics, x, y, 0);
+        this.extractBackground(guiGraphics);
         this.drawControlBackground(guiGraphics, x, y, this.imagePanelWidth, this.imagePanelHeight);
 
         if (imageLocation != null) {
@@ -268,15 +272,15 @@ public abstract class GuiBase extends Screen {
 
     protected void drawComplexControlBox(GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height) {
         guiGraphics.guiRenderState.reset();
-        this.extractBackground(guiGraphics, 0, 0, 0);
+        this.extractBackground(guiGraphics);
         this.drawComplexStructureControlBackground(guiGraphics, x, y, width, height);
     }
 
     protected void renderButtons(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         for (GuiEventListener button : this.children()) {
             if (button instanceof AbstractWidget currentButton) {
-                if (currentButton.visible) {
-                    currentButton.extractRenderState(guiGraphics, mouseX, mouseY, this.getMinecraft().getFrameTimeNs());
+                if (currentButton.isVisible()) {
+                    currentButton.extractRenderState(guiGraphics);
                 }
             }
         }
